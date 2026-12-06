@@ -13,6 +13,7 @@ Built with **Next.js**, **TypeScript** and **SCSS** (CSS Modules).
 | 02 | [`02-card-to-page`](02-card-to-page) | A card that grows into a full page (View Transitions API) |
 | 03 | [`03-card-flip`](03-card-flip) | A 3D card that flips over on click (`backface-visibility`) |
 | 04 | [`04-christmas-tree`](04-christmas-tree) | A Christmas tree that builds itself, then lights up (SVG and CSS) |
+| 05 | [`05-button-morph`](05-button-morph) | A button that morphs into a spinner, then a check mark |
 
 Each project folder has its own recorded video in `videos/`.
 

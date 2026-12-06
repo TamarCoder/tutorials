@@ -1,0 +1,37 @@
+@use 'abstracts' as *;
+
+:root {
+  color-scheme: light;
+  --bg: oklch(0.95 0.025 85);
+  --ink: oklch(0.2 0.04 262);
+  --ink-soft: oklch(0.2 0.04 262 / 0.6);
+  --cobalt: oklch(0.52 0.23 262);
+  --sky: oklch(0.72 0.14 230);
+  --success: oklch(0.68 0.19 150);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background: oklch(0.09 0.03 262);
+  color: var(--ink);
+  font-family: $font-stack;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button {
+  display: block;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}

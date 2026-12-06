@@ -1,0 +1,87 @@
+@use '../../styles/abstracts' as *;
+
+$circle: px(160);
+
+.button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: px(600);
+  height: $circle;
+  border-radius: px(52);
+  background: linear-gradient(180deg, oklch(0.6 0.22 262), oklch(0.5 0.24 265));
+  box-shadow:
+    0 px(30) px(60) oklch(0.5 0.22 262 / 0.4),
+    inset 0 px(3) 0 oklch(1 0 0 / 0.3);
+  color: white;
+  transition: 0.7s $ease-spring;
+}
+
+.button[data-phase='loading'] {
+  width: px(160);
+  border-radius: 50%;
+}
+
+.button[data-phase='done'] {
+  width: px(160);
+  border-radius: 50%;
+  background: linear-gradient(180deg, oklch(0.76 0.19 150), oklch(0.62 0.19 152));
+  box-shadow:
+    0 px(30) px(60) oklch(0.62 0.19 150 / 0.45),
+    inset 0 px(3) 0 oklch(1 0 0 / 0.35);
+  animation: pop 0.6s ease-out;
+}
+
+.label {
+  font-size: px(52);
+  font-weight: 650;
+  transition: 0.4s ease;
+
+  .button:not([data-phase='idle']) & {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+// A thin ring that turns while the button waits.
+.ring {
+  position: absolute;
+  inset: px(30);
+  border: px(10) solid oklch(1 0 0 / 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: spin 0.8s linear infinite;
+
+  .button[data-phase='loading'] & {
+    opacity: 1;
+  }
+}
+
+// The check mark draws itself, one stroke.
+.check {
+  position: absolute;
+  width: px(84);
+  height: px(84);
+  fill: none;
+  stroke: white;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.5s ease 0.35s;
+
+  .button[data-phase='done'] & {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes spin {
+  to { rotate: 360deg; }
+}
+
+@keyframes pop {
+  40% { scale: 1.14; }
+}

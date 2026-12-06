@@ -1,0 +1,49 @@
+@use '../../styles/abstracts' as *;
+
+.card {
+  display: grid;
+  gap: px(36);
+  width: px(880);
+  padding: px(72);
+  border-radius: px(72);
+  background: oklch(1 0 0 / 0.86);
+  box-shadow:
+    0 px(50) px(120) oklch(0.4 0.1 262 / 0.2),
+    inset 0 px(2) 0 oklch(1 0 0);
+
+  // On replay everything snaps back at once.
+  &[data-instant='true'] * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.kicker {
+  font-size: px(30);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+
+.heading {
+  font-size: px(66);
+  font-weight: 760;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.field {
+  padding: px(38) px(44);
+  border: px(3) solid oklch(0.2 0.04 262 / 0.1);
+  border-radius: px(40);
+  background: oklch(0.97 0.012 262);
+  font-size: px(42);
+  color: var(--ink-soft);
+}
+
+.action {
+  display: grid;
+  justify-items: center;
+  margin-top: px(12);
+}
