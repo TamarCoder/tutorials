@@ -1,0 +1,41 @@
+@use '../../styles/abstracts' as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: px(28);
+  padding-top: px(60); // keeps the cards clear of the code panels
+}
+
+// Glass, so the light behind shows through.
+.card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: px(270);
+  padding: px(36);
+  border-radius: px(44);
+  background: oklch(0.2 0.02 95 / 0.4);
+  border: px(2) solid oklch(1 0 0 / 0.14);
+  backdrop-filter: blur(px(26));
+}
+
+.number {
+  font-family: $font-mono;
+  font-size: px(28);
+  color: var(--lemon);
+}
+
+.name {
+  font-size: px(64);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  align-self: end;
+  margin-bottom: px(10);
+}
+
+.text {
+  font-size: px(28);
+  line-height: 1.3;
+  color: var(--ink-soft);
+}

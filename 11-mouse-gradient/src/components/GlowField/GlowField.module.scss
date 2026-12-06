@@ -1,0 +1,13 @@
+@use '../../styles/abstracts' as *;
+
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    circle px(700) at var(--mx) var(--my),
+    oklch(0.92 0.17 98 / 0.7),
+    oklch(0.7 0.2 45 / 0.3) 30%,
+    transparent 100%
+  );
+}
