@@ -1,0 +1,16 @@
+@use '../../styles/abstracts' as *;
+
+// Left and top use different easing, so the path bends like a real hand.
+.cursor {
+  position: absolute;
+  z-index: 60;
+  width: px(92);
+  height: px(92);
+  pointer-events: none;
+  transform: translate(-23%, -13%);
+  filter: drop-shadow(0 px(8) px(14) oklch(0 0 0 / 0.55));
+  transition:
+    left 1.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    top 1.9s cubic-bezier(0.55, 0, 0.3, 1),
+    opacity 0.4s ease;
+}

@@ -1,0 +1,54 @@
+@use '../../styles/abstracts' as *;
+
+.overlay {
+  --origin: calc(100% - #{px(130)}) #{px(270)};
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  padding: px(340) px(90) 0;
+  background: var(--tang);
+  color: var(--dark);
+  clip-path: circle(0 at var(--origin));
+  transition: clip-path 0.9s $ease-out-expo;
+  &[data-open='true'] {
+    clip-path: circle(px(2400) at var(--origin));
+  }
+}
+
+.links {
+  list-style: none;
+  padding: 0;
+}
+
+.link {
+  display: flex;
+  align-items: baseline;
+  gap: px(30);
+  padding: px(18) 0;
+  border-bottom: px(3) solid oklch(0.16 0.01 60 / 0.18);
+  opacity: 0;
+  transform: translateY(px(70));
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.overlay[data-open='true'] .link {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s $ease-out-expo,
+    transform 0.6s $ease-out-expo;
+  transition-delay: calc(0.35s + var(--i) * 90ms);
+}
+
+.number {
+  font-size: px(32);
+  font-weight: 650;
+  opacity: 0.55;
+}
+
+.text {
+  font-size: px(104);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}

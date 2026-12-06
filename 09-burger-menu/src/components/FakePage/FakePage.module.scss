@@ -1,0 +1,99 @@
+@use '../../styles/abstracts' as *;
+
+.page {
+  display: grid;
+  justify-items: start;
+  gap: px(34);
+  padding-top: px(50); // keeps the page above the code panels
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: px(14);
+  padding: px(14) px(30);
+  border-radius: px(40);
+  background: oklch(0.96 0.02 80 / 0.09);
+  color: var(--ink);
+  font-size: px(30);
+  font-weight: 600;
+}
+
+.dot {
+  width: px(16);
+  height: px(16);
+  border-radius: 50%;
+  background: oklch(0.8 0.2 145);
+  box-shadow: 0 0 px(16) oklch(0.8 0.2 145);
+}
+
+.headline {
+  font-size: px(92);
+  font-weight: 750;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+
+  em {
+    font-family: $font-serif;
+    font-weight: 500;
+    color: var(--tang);
+  }
+}
+
+.actions {
+  display: flex;
+  gap: px(22);
+  font-size: px(34);
+  font-weight: 650;
+}
+
+.primary,
+.ghost {
+  padding: px(26) px(48);
+  border-radius: px(60);
+}
+
+.primary {
+  background: var(--tang);
+  color: var(--dark);
+}
+
+.ghost {
+  border: px(3) solid oklch(0.96 0.02 80 / 0.3);
+}
+
+.works {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: px(24);
+  width: 100%;
+  margin-top: px(10);
+}
+
+.work {
+  position: relative;
+  display: grid;
+  align-items: end;
+  height: px(210);
+  padding: px(22);
+  overflow: hidden;
+  border-radius: px(40);
+  color: var(--dark);
+  font-size: px(32);
+  font-weight: 700;
+
+  &::before {
+    content: '';
+    position: absolute;
+    right: px(-40);
+    top: px(-40);
+    width: px(170);
+    height: px(170);
+    border-radius: 50%;
+    background: oklch(1 0 0 / 0.35);
+  }
+
+  &[data-art='Brand'] { background: linear-gradient(150deg, var(--tang), oklch(0.7 0.19 25)); }
+  &[data-art='Web'] { background: linear-gradient(150deg, oklch(0.92 0.08 85), oklch(0.8 0.12 70)); }
+  &[data-art='App'] { background: linear-gradient(150deg, oklch(0.78 0.15 10), oklch(0.62 0.2 350)); }
+}
