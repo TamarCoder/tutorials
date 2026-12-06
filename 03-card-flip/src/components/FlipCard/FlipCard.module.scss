@@ -1,0 +1,63 @@
+@use '../../styles/abstracts' as *;
+
+$radius: px(52);
+
+.scene {
+  position: relative;
+  width: px(840);
+  height: px(530);
+  perspective: px(2400);
+
+  // A soft shadow on the floor under the card.
+  &::after {
+    content: '';
+    position: absolute;
+    right: 8%;
+    bottom: px(-90);
+    left: 8%;
+    height: px(60);
+    border-radius: 50%;
+    background: oklch(0 0 0 / 0.5);
+    filter: blur(px(36));
+  }
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--lean-x)) rotateY(calc(var(--flip) + var(--lean-y))) scale(var(--scale));
+  transition: transform 1.2s $ease-spring;
+
+  &[data-pose='idle'] { --lean-x: 8deg; --lean-y: -14deg; --scale: 1; }
+  &[data-pose='lean'] { --lean-x: 3deg; --lean-y: 10deg; --scale: 1.04; }
+  &[data-pose='press'] { --lean-x: 0deg; --lean-y: 0deg; --scale: 0.96; }
+}
+
+.scene[data-flipped='false'] .card { --flip: 0deg; }
+.scene[data-flipped='true'] .card { --flip: 180deg; }
+
+// On replay the card snaps back at once.
+.card[data-instant='true'] {
+  transition: none;
+}
+
+.surface {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: px(54);
+  border: px(2) solid var(--glass-edge);
+  border-radius: $radius;
+  box-shadow: inset 0 px(2) 0 oklch(1 0 0 / 0.2);
+}
+
+.side {
+  backface-visibility: hidden;
+}
+
+.back {
+  transform: rotateY(180deg);
+}

@@ -1,0 +1,46 @@
+@use '../../styles/abstracts' as *;
+
+.front {
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 85% 8%, oklch(0.78 0.12 200 / 0.55), transparent 48%),
+    linear-gradient(135deg, oklch(0.36 0.09 165), oklch(0.2 0.05 175));
+}
+
+.shine {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(110deg, transparent 42%, oklch(1 0 0 / 0.26) 50%, transparent 58%);
+  transform: translateX(-35%);
+  transition: transform 1.2s $ease-out-expo;
+}
+
+.front[data-lit='true'] .shine { transform: translateX(35%); }
+
+.brand {
+  position: relative;
+  font-size: px(40);
+  font-weight: 800;
+  letter-spacing: 0.34em;
+}
+
+.chip {
+  position: relative;
+  width: px(112);
+  height: px(84);
+  border-radius: px(16);
+  background: linear-gradient(135deg, var(--silver), oklch(0.7 0.03 190));
+}
+
+.number {
+  position: relative;
+  font-family: $font-mono;
+  font-size: px(46);
+  letter-spacing: 0.06em;
+}
+
+.holder {
+  position: relative;
+  font-size: px(30);
+  color: var(--ink-soft);
+}
