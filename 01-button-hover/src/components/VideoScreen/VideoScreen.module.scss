@@ -1,0 +1,71 @@
+@use '../../styles/abstracts' as *;
+
+// Top and sides keep to the TikTok / Reels safe zone.
+// The bottom padding is smaller than the safe 480: the panels sit a little low.
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; // equal gaps between the four items
+  padding: px(220) px(70) px(330);
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 18% 10%, oklch(0.62 0.24 295 / 0.55), transparent 42%),
+      radial-gradient(circle at 90% 62%, oklch(0.72 0.22 350 / 0.4), transparent 44%);
+    filter: blur(px(36));
+  }
+}
+
+.header {
+  text-align: center;
+}
+
+.title {
+  font-size: px(88);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.045em;
+
+  em {
+    font-style: normal;
+    background: linear-gradient(100deg, var(--lime), var(--cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.buttonArea {
+  display: grid;
+  place-items: center;
+}
+
+// Each code panel rises into view like a modal. The slot keeps its space
+// while hidden, so nothing jumps.
+.slot {
+  opacity: 0;
+  transform: translateY(px(90)) scale(0.92);
+  filter: blur(px(18));
+  transition:
+    opacity 0.9s $ease-out-expo,
+    transform 0.9s $ease-out-expo,
+    filter 0.9s $ease-out-expo;
+
+  &[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+// On replay the panels vanish at once instead of fading out.
+.screen[data-reset='true'] .slot {
+  transition: none;
+}

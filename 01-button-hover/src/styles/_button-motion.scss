@@ -1,0 +1,57 @@
+@use 'abstracts' as *;
+
+@keyframes glow {
+  50% {
+    box-shadow:
+      0 px(40) px(150) oklch(0.7 0.26 330 / 0.75),
+      inset 0 px(2) 0 oklch(1 0 0 / 0.4);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes ring {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.32, 1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateX(px(10));
+  }
+}
+
+// Two hidden layers on the button: a moving shine and a ring.
+// They stay invisible until the hover rules turn them on.
+@mixin button-layers {
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  &::before {
+    background: linear-gradient(105deg, transparent 35%, oklch(1 0 0 / 0.35) 50%, transparent 65%) 200% 0 / 250% 100%;
+  }
+
+  &::after {
+    border: px(3) solid oklch(0.85 0.15 320);
+  }
+}
