@@ -1,0 +1,61 @@
+@use '../../styles/abstracts' as *;
+
+// Top keeps to the TikTok / Reels safe zone.
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: px(220) px(70) px(330);
+  isolation: isolate;
+}
+
+.title {
+  text-align: center;
+  font-size: px(88);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.045em;
+
+  em {
+    font-family: $font-serif;
+    font-weight: 500;
+    background-image: linear-gradient(100deg, var(--coral), oklch(0.6 0.2 290));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+// The panels float over the open page, near the bottom.
+.panels {
+  position: absolute;
+  right: px(70);
+  bottom: px(150);
+  left: px(70);
+  z-index: 40;
+  display: grid;
+  pointer-events: none; // never block clicks on the card
+  gap: px(24);
+}
+
+.slot {
+  opacity: 0;
+  transform: translateY(px(90)) scale(0.92);
+  filter: blur(px(18));
+  transition:
+    opacity 0.9s $ease-out-expo,
+    transform 0.9s $ease-out-expo,
+    filter 0.9s $ease-out-expo;
+
+  &[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+// On replay the panels vanish at once instead of fading out.
+.screen[data-reset='true'] .slot {
+  transition: none;
+}

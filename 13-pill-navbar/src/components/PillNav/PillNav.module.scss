@@ -1,0 +1,51 @@
+@use '../../styles/abstracts' as *;
+
+// Four equal columns. The slider sits in column one and moves across.
+.nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: px(110);
+  padding: px(14);
+  border-radius: px(80);
+  background: var(--navy);
+  box-shadow: 0 px(30) px(70) oklch(0.2 0.05 265 / 0.35);
+}
+
+.slider {
+  grid-area: 1 / 1;
+  transform: translateX(calc(var(--active) * 100%));
+  transition: transform 0.5s $ease-spring;
+}
+
+.face {
+  display: block;
+  height: 100%;
+  border-radius: px(60);
+  background: white;
+}
+
+.link {
+  position: relative; // stays above the moving slider
+  z-index: 1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: px(14);
+  padding: px(34) 0;
+  color: oklch(1 0 0 / 0.8);
+  font-size: px(32);
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+
+  svg {
+    width: px(40);
+    height: px(40);
+  }
+
+  &[data-active='true'] {
+    color: var(--navy);
+  }
+}

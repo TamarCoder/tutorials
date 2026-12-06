@@ -20,6 +20,7 @@ Built with **Next.js**, **TypeScript** and **SCSS** (CSS Modules).
 | 10 | [`10-theme-switch`](10-theme-switch) | A sun and moon switch. The new theme spreads as a circle (View Transitions API) |
 | 11 | [`11-mouse-gradient`](11-mouse-gradient) | A soft light that follows the pointer (CSS variables and `@property`) |
 | 12 | [`12-loader-reveal`](12-loader-reveal) | A spinner that turns into a logo, then the page rises in (`stroke-dasharray`) |
+| 13 | [`13-pill-navbar`](13-pill-navbar) | A dark pill navbar. A white slider glides to the item under the mouse |
 
 Each project folder has its own recorded video in `videos/`.
 
