@@ -1,0 +1,100 @@
+@use '../../styles/abstracts' as *;
+
+.app {
+  display: grid;
+  gap: px(28);
+  padding-top: px(50); // keeps the app clear of the code panels
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: px(26);
+}
+
+.avatar {
+  flex: none;
+  width: px(104);
+  height: px(104);
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--accent), var(--accent-2));
+}
+
+.hello {
+  flex: 1;
+  font-size: px(38);
+  font-weight: 700;
+
+  small {
+    font-size: px(28);
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+}
+
+.card {
+  padding: px(34) px(38);
+  border-radius: px(44);
+  background: var(--card);
+  border: px(2) solid var(--line);
+}
+
+.label {
+  font-size: px(28);
+  color: var(--ink-soft);
+}
+
+.big {
+  font-size: px(100);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.mid {
+  font-size: px(60);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: px(20);
+  height: px(170);
+  margin-top: px(30);
+  margin-bottom: px(46);
+}
+
+.bar {
+  position: relative;
+  flex: 1;
+  border-radius: px(16);
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+
+  i {
+    position: absolute;
+    bottom: px(-40);
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: px(24);
+    font-style: normal;
+    color: var(--ink-soft);
+  }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chip {
+  padding: px(8) px(22);
+  border-radius: px(30);
+  background: var(--accent);
+  color: oklch(1 0 0);
+  font-size: px(26);
+  font-weight: 700;
+}

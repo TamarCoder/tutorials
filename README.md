@@ -17,6 +17,7 @@ Built with **Next.js**, **TypeScript** and **SCSS** (CSS Modules).
 | 06 | [`06-like-heart`](06-like-heart) | A like button: the heart pops and bursts into sparks |
 | 08 | [`08-arc-menu`](08-arc-menu) | A round button that opens five icons in an arc (CSS variables and spring easing) |
 | 09 | [`09-burger-menu`](09-burger-menu) | A burger button that turns into an X and opens a full-screen menu (`clip-path` circle) |
+| 10 | [`10-theme-switch`](10-theme-switch) | A sun and moon switch. The new theme spreads as a circle (View Transitions API) |
 
 Each project folder has its own recorded video in `videos/`.
 

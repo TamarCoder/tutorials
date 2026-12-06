@@ -1,0 +1,17 @@
+@use 'sass:math';
+
+// The design canvas is 1080 x 1920 (TikTok / Reels).
+// px(540) means "540 pixels on the 1080 wide canvas".
+// It becomes a container width unit, so the design scales to any screen.
+$canvas-width: 1080;
+
+@function px($value) {
+  @return math.div($value, math.div($canvas-width, 100)) * 1cqw;
+}
+
+$ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+$font-stack: ui-sans-serif, system-ui, -apple-system, 'SF Pro Display', 'Segoe UI', sans-serif;
+$font-serif: ui-serif, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+$font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;

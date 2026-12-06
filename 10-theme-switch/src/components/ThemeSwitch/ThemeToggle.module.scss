@@ -1,0 +1,39 @@
+@use '../../styles/abstracts' as *;
+
+.track {
+  position: relative;
+  flex: none;
+  width: px(210);
+  height: px(104);
+  border-radius: px(60);
+  background: oklch(0.88 0.1 85);
+  box-shadow: inset 0 px(4) px(12) oklch(0 0 0 / 0.12);
+  transition: background 0.6s ease;
+
+  &[data-theme='dark'] {
+    background: oklch(0.38 0.1 285);
+  }
+}
+
+.knob {
+  position: absolute;
+  top: px(10);
+  left: px(10);
+  width: px(84);
+  height: px(84);
+  padding: px(16);
+  border-radius: 50%;
+  color: oklch(0.72 0.18 65);
+  background: oklch(1 0 0);
+  box-shadow: 0 px(6) px(16) oklch(0 0 0 / 0.22);
+  transition:
+    left 0.6s $ease-spring,
+    color 0.6s ease,
+    background 0.6s ease;
+}
+
+.track[data-theme='dark'] .knob {
+  left: calc(100% - #{px(94)});
+  color: oklch(0.92 0.04 270);
+  background: oklch(0.26 0.07 285);
+}
