@@ -1,0 +1,81 @@
+@use '../../styles/abstracts' as *;
+
+.button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: px(120);
+  height: px(120);
+  color: var(--ink-soft);
+  filter: drop-shadow(0 0 0 transparent);
+  transition: color 0.25s ease, filter 0.4s ease;
+}
+
+.button[data-liked='true'] {
+  color: var(--crimson);
+  filter: drop-shadow(0 0 px(24) oklch(0.62 0.25 18 / 0.6));
+}
+
+.heart {
+  width: px(76);
+  height: px(76);
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  transition: fill 0.25s ease;
+}
+
+.button[data-liked='true'] .heart {
+  fill: var(--crimson);
+  animation: pop 0.6s $ease-spring;
+}
+
+// A ring that grows and fades, behind the heart.
+.ring {
+  position: absolute;
+  inset: px(14);
+  border: px(5) solid var(--crimson);
+  border-radius: 50%;
+  opacity: 0;
+
+  .button[data-liked='true'] & {
+    animation: ring 0.7s ease-out;
+  }
+}
+
+.spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: px(12);
+  height: px(12);
+  margin: px(-6);
+  border-radius: 50%;
+  background: var(--coral);
+  opacity: 0;
+
+  &:nth-of-type(3n) { background: var(--peach); }
+  &:nth-of-type(3n + 1) { background: var(--crimson); width: px(9); height: px(9); }
+
+  .button[data-liked='true'] & {
+    animation: burst 0.8s ease-out;
+  }
+}
+
+@keyframes pop {
+  0% { scale: 0.6; }
+  50% { scale: 1.35; }
+  100% { scale: 1; }
+}
+
+@keyframes ring {
+  from { opacity: 0.9; scale: 0.5; }
+  to { opacity: 0; scale: 2.1; }
+}
+
+@keyframes burst {
+  from { opacity: 1; transform: rotate(var(--angle)) translateY(px(-34)) scale(0.4); }
+  70% { opacity: 1; }
+  to { opacity: 0; transform: rotate(var(--angle)) translateY(px(-96)) scale(1); }
+}

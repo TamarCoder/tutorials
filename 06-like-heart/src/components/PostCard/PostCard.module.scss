@@ -1,0 +1,84 @@
+@use '../../styles/abstracts' as *;
+
+.card {
+  width: px(880);
+  padding: px(36) px(36) px(24);
+  border: px(2) solid oklch(1 0 0 / 0.12);
+  border-radius: px(64);
+  background: oklch(1 0 0 / 0.06);
+  box-shadow: 0 px(50) px(120) oklch(0 0 0 / 0.5);
+
+  // On replay everything snaps back at once.
+  &[data-instant='true'] * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: px(24);
+  padding: 0 px(8) px(28);
+}
+
+.avatar {
+  width: px(76);
+  height: px(76);
+  border-radius: 50%;
+  background: conic-gradient(var(--coral), var(--peach), var(--crimson), var(--coral));
+}
+
+.name {
+  font-size: px(38);
+  font-weight: 650;
+}
+
+// A flat sunset made from two shapes.
+.art {
+  position: relative;
+  height: px(330);
+  overflow: hidden;
+  border-radius: px(40);
+  background: linear-gradient(180deg, oklch(0.3 0.12 20), oklch(0.62 0.2 35) 62%, oklch(0.86 0.1 70));
+}
+
+.sun {
+  position: absolute;
+  bottom: 24%;
+  left: 50%;
+  width: px(190);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, oklch(0.97 0.06 85), oklch(0.82 0.14 60));
+  box-shadow: 0 0 px(120) px(30) oklch(0.8 0.14 60 / 0.5);
+}
+
+.wave {
+  position: absolute;
+  right: -10%;
+  bottom: -30%;
+  left: -10%;
+  height: 56%;
+  border-radius: 50% 50% 0 0;
+  background: oklch(0.16 0.04 20);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: px(16);
+  padding-top: px(10);
+}
+
+.meta {
+  display: flex;
+  align-items: baseline;
+  gap: px(16);
+}
+
+.label {
+  font-size: px(32);
+  color: var(--ink-soft);
+}
