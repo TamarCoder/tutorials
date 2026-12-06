@@ -15,6 +15,7 @@ Built with **Next.js**, **TypeScript** and **SCSS** (CSS Modules).
 | 04 | [`04-christmas-tree`](04-christmas-tree) | A Christmas tree that builds itself, then lights up (SVG and CSS) |
 | 05 | [`05-button-morph`](05-button-morph) | A button that morphs into a spinner, then a check mark |
 | 06 | [`06-like-heart`](06-like-heart) | A like button: the heart pops and bursts into sparks |
+| 08 | [`08-arc-menu`](08-arc-menu) | A round button that opens five icons in an arc (CSS variables and spring easing) |
 
 Each project folder has its own recorded video in `videos/`.
 

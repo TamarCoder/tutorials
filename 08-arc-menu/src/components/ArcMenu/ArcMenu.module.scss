@@ -1,0 +1,92 @@
+@use '../../styles/abstracts' as *;
+
+.menu {
+  position: relative;
+  width: px(880);
+  height: px(520);
+  border-radius: px(56);
+  background: var(--glass);
+  border: px(3) solid oklch(1 0 0 / 0.55);
+  backdrop-filter: blur(px(20));
+  box-shadow: 0 px(40) px(90) oklch(0.3 0.12 260 / 0.28);
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+}
+
+.slot {
+  position: absolute;
+  top: px(350);
+  left: calc(50% - #{px(60)});
+  display: grid;
+  width: px(120);
+  height: px(120);
+}
+
+.item {
+  transform: translate(0, 0) scale(0.3);
+  transition: transform 0.6s $ease-spring;
+  transition-delay: calc(var(--i) * 60ms);
+}
+
+.menu[data-open='true'] .item {
+  transform: translate(calc(var(--x) * #{px(1)}), calc(var(--y) * #{px(1)})) scale(1);
+}
+
+.bubble {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  color: var(--ink);
+  background: oklch(1 0 0);
+  box-shadow: 0 px(14) px(30) oklch(0.3 0.12 260 / 0.3);
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    background 0.3s ease,
+    transform 0.4s $ease-spring;
+  transition-delay: calc(var(--i) * 60ms), 0s, 0s;
+
+  svg {
+    width: 46%;
+  }
+
+  &[data-active='true'] {
+    background: var(--sun);
+    transform: scale(1.18);
+  }
+}
+
+.menu[data-open='true'] .bubble {
+  opacity: 1;
+}
+
+.label {
+  position: absolute;
+  bottom: calc(100% + #{px(18)});
+  left: 50%;
+  padding: px(10) px(26);
+  border-radius: px(40);
+  color: oklch(1 0 0);
+  background: var(--ink);
+  font-size: px(32);
+  font-weight: 650;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, px(14));
+  transition: opacity 0.3s ease, transform 0.3s $ease-out-expo;
+  pointer-events: none;
+}
+
+.bubble[data-active='true'] ~ .label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.item {
+  position: relative;
+}

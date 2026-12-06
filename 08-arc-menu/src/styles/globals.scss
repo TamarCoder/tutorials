@@ -1,0 +1,36 @@
+@use 'abstracts' as *;
+
+:root {
+  color-scheme: light;
+  --bg: linear-gradient(180deg, oklch(0.84 0.1 232), oklch(0.72 0.14 250));
+  --ink: oklch(0.2 0.06 260);
+  --ink-soft: oklch(0.2 0.06 260 / 0.6);
+  --sun: oklch(0.92 0.15 95);
+  --glass: oklch(1 0 0 / 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background: oklch(0.3 0.06 260);
+  color: var(--ink);
+  font-family: $font-stack;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button {
+  display: block;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
