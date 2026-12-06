@@ -1,0 +1,25 @@
+@use '../../styles/abstracts' as *;
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: px(18);
+  font-size: px(48);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.brandLogo {
+  display: block;
+  width: px(72);
+  height: px(72);
+  border-radius: 50%;
+}
+
+.pill {
+  padding: px(18) px(40);
+  border-radius: px(60);
+  background: oklch(0.22 0.08 268 / 0.08);
+  font-size: px(32);
+  font-weight: 650;
+}

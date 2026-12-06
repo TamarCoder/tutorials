@@ -1,0 +1,84 @@
+@use '../../styles/abstracts' as *;
+
+.page {
+  display: grid;
+  justify-items: start;
+  gap: px(40);
+}
+
+// Every block rises in, one after another.
+.bar,
+.headline,
+.text,
+.actions {
+  opacity: 0;
+  transform: translateY(px(60));
+  transition:
+    opacity 0.7s ease,
+    transform 0.8s $ease-out-expo;
+}
+
+.page[data-revealed='true'] {
+  .bar,
+  .headline,
+  .text,
+  .actions {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(0.45s + var(--i) * 0.12s);
+  }
+}
+
+.page[data-instant='true'] * {
+  transition: none;
+}
+
+.bar {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.headline {
+  margin-top: px(30);
+  font-size: px(104);
+  font-weight: 750;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+
+  em {
+    font-family: $font-serif;
+    font-weight: 500;
+    color: var(--royal);
+  }
+}
+
+.text {
+  max-width: px(820);
+  font-size: px(38);
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: flex;
+  gap: px(22);
+  font-size: px(34);
+  font-weight: 650;
+}
+
+.primary,
+.ghost {
+  padding: px(28) px(54);
+  border-radius: px(70);
+}
+
+.primary {
+  background: var(--royal);
+  color: white;
+}
+
+.ghost {
+  border: px(3) solid oklch(0.22 0.08 268 / 0.25);
+}

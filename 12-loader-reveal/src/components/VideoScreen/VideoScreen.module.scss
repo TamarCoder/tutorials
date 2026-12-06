@@ -1,0 +1,55 @@
+@use '../../styles/abstracts' as *;
+
+// Top keeps to the TikTok / Reels safe zone.
+.screen {
+  position: absolute;
+  inset: 0;
+  padding: px(230) px(70) px(330);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+// A soft blue shape low on the page. The code panels may cover it.
+.blob {
+  position: absolute;
+  right: px(-200);
+  bottom: px(-260);
+  z-index: -1;
+  width: px(820);
+  height: px(820);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, oklch(0.7 0.2 265), oklch(0.5 0.24 265));
+}
+
+// The panels float over the open page, near the bottom.
+.panels {
+  position: absolute;
+  right: px(70);
+  bottom: px(150);
+  left: px(70);
+  z-index: 40;
+  display: grid;
+  pointer-events: none; // never block clicks on the card
+  gap: px(24);
+}
+
+.slot {
+  opacity: 0;
+  transform: translateY(px(90)) scale(0.92);
+  filter: blur(px(18));
+  transition:
+    opacity 0.9s $ease-out-expo,
+    transform 0.9s $ease-out-expo,
+    filter 0.9s $ease-out-expo;
+
+  &[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+// On replay the panels vanish at once instead of fading out.
+.screen[data-reset='true'] .slot {
+  transition: none;
+}

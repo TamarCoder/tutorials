@@ -1,0 +1,51 @@
+@use '../../styles/abstracts' as *;
+
+.page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+
+// A 9:16 box. It is as tall as the window, or as wide as it can be.
+// container-type lets children use cqw units (see px() in abstracts).
+.stage {
+  position: relative;
+  height: min(100dvh, calc(100vw * 16 / 9));
+  aspect-ratio: 9 / 16;
+  container-type: size;
+  overflow: hidden;
+  background: var(--bg);
+  isolation: isolate;
+}
+
+.rounded {
+  border-radius: px(72);
+}
+
+.hud {
+  position: fixed;
+  left: 24px;
+  bottom: 20px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: oklch(1 0 0 / 0.45);
+
+  kbd {
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: oklch(1 0 0 / 0.1);
+    color: oklch(1 0 0 / 0.8);
+    font: inherit;
+  }
+}
+
+// Red borders mark the areas covered by TikTok and Reels buttons.
+.safe {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  border-style: solid;
+  border-color: oklch(0.65 0.25 25 / 0.32);
+  border-width: px(220) px(140) px(480) px(60);
+}
