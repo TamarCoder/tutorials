@@ -1,0 +1,69 @@
+@use 'abstracts' as *;
+
+:root {
+  color-scheme: dark;
+  --bg: oklch(0.15 0.035 215);
+  --ink: oklch(0.97 0.012 85);
+  --ink-soft: oklch(0.97 0.012 85 / 0.64);
+  --glass: oklch(1 0 0 / 0.07);
+  --glass-edge: oklch(1 0 0 / 0.2);
+  --ember: oklch(0.74 0.18 45);
+  --gold: oklch(0.9 0.14 90);
+  --sea: oklch(0.68 0.11 200);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background: oklch(0.1 0.025 215);
+  color: var(--ink);
+  font-family: $font-stack;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button {
+  display: block;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+// Shared shapes for the card-to-page morph.
+// Two elements with the same name become one shape that moves and grows.
+[data-vt='card'] {
+  view-transition-name: card;
+}
+
+::view-transition-group(card) {
+  animation-duration: 0.9s;
+}
+
+[data-vt='art'] {
+  view-transition-name: art;
+}
+
+::view-transition-group(art) {
+  animation-duration: 0.9s;
+}
+
+[data-vt='title'] {
+  view-transition-name: title;
+}
+
+::view-transition-group(title) {
+  animation-duration: 0.9s;
+}
+
+::view-transition-group(*) {
+  animation-timing-function: cubic-bezier(0.77, 0, 0.18, 1);
+}

@@ -1,0 +1,68 @@
+@use '../../styles/abstracts' as *;
+
+.panel {
+  flex-shrink: 0;
+  overflow: hidden;
+  border: px(2) solid oklch(1 0 0 / 0.14);
+  border-radius: px(40);
+  background: oklch(0.11 0.03 215 / 0.84);
+  backdrop-filter: blur(px(24));
+  box-shadow: 0 px(30) px(80) oklch(0 0 0 / 0.45);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: px(84);
+  height: px(66);
+  padding: 0 px(34);
+  border-bottom: px(2) solid oklch(1 0 0 / 0.1);
+  background: oklch(1 0 0 / 0.04);
+}
+
+// Three window dots made from one element.
+.dots {
+  width: px(20);
+  height: px(20);
+  border-radius: 50%;
+  background: oklch(0.7 0.2 25);
+  box-shadow:
+    px(34) 0 oklch(0.85 0.17 85),
+    px(68) 0 oklch(0.78 0.2 150);
+}
+
+.file {
+  font-family: $font-mono;
+  font-size: px(28);
+  color: oklch(1 0 0 / 0.6);
+}
+
+.code {
+  padding: px(22) px(30) px(26);
+  font-family: $font-mono;
+  font-size: px(28);
+  line-height: px(40);
+  white-space: pre;
+  counter-reset: line;
+}
+
+.line {
+  display: block;
+  counter-increment: line;
+
+  &::before {
+    content: counter(line);
+    display: inline-block;
+    width: px(46);
+    color: oklch(1 0 0 / 0.28);
+  }
+}
+
+.plain { color: oklch(0.96 0.012 85); }
+.comment { color: oklch(0.6 0.03 215); }
+.string { color: oklch(0.85 0.12 170); }
+.number { color: oklch(0.88 0.13 90); }
+.keyword,
+.tag { color: oklch(0.76 0.16 45); }
+.selector { color: oklch(0.8 0.1 330); }
+.property { color: oklch(0.82 0.1 200); }

@@ -1,0 +1,46 @@
+@use '../../styles/abstracts' as *;
+
+.page {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: var(--bg);
+}
+
+.hero {
+  height: 40%;
+  --art-radius: 0 0 #{px(72)} #{px(72)};
+}
+
+.back {
+  position: absolute;
+  top: px(230);
+  left: px(70);
+  display: grid;
+  place-items: center;
+  width: px(104);
+  height: px(104);
+  border: px(2) solid var(--glass-edge);
+  border-radius: 50%;
+  background: oklch(0.1 0.03 215 / 0.4);
+  backdrop-filter: blur(px(14));
+  font-size: px(52);
+}
+
+// The title overlaps the picture, so the title sits on the sky.
+.title {
+  margin: px(-150) px(70) 0;
+  position: relative;
+  font-family: $font-serif;
+  font-size: px(124);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 px(8) px(40) oklch(0 0 0 / 0.45);
+}
+
+.lead {
+  margin: px(48) px(70) 0;
+  font-size: px(40);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
