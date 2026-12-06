@@ -12,6 +12,7 @@ Built with **Next.js**, **TypeScript** and **SCSS** (CSS Modules).
 | 01 | [`01-button-hover`](01-button-hover) | A button with a glow and a ring on hover |
 | 02 | [`02-card-to-page`](02-card-to-page) | A card that grows into a full page (View Transitions API) |
 | 03 | [`03-card-flip`](03-card-flip) | A 3D card that flips over on click (`backface-visibility`) |
+| 04 | [`04-christmas-tree`](04-christmas-tree) | A Christmas tree that builds itself, then lights up (SVG and CSS) |
 
 Each project folder has its own recorded video in `videos/`.
 

@@ -1,0 +1,49 @@
+@use '../../styles/abstracts' as *;
+
+// A ribbon is two crossed stripes drawn on top of the colour.
+.gift {
+  position: absolute;
+  bottom: px(-14);
+  z-index: 7;
+  border-radius: px(10);
+  background:
+    linear-gradient(90deg, transparent 42%, var(--gold) 42% 58%, transparent 58%),
+    linear-gradient(0deg, transparent 42%, var(--gold) 42% 58%, transparent 58%),
+    var(--tint);
+  box-shadow: 0 px(20) px(36) oklch(0 0 0 / 0.4);
+  transform: scale(0);
+  transition: transform 0.7s $ease-spring var(--delay);
+
+  &[data-built='true'] {
+    transform: none;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: px(-18);
+    left: 50%;
+    width: px(36);
+    height: px(36);
+    translate: -50% 0;
+    border: px(8) solid var(--gold);
+    border-radius: 50% 50% 8px 8px;
+  }
+}
+
+.big {
+  --tint: oklch(0.55 0.2 22);
+  --delay: 2.9s;
+  left: -6%;
+  width: px(140);
+  height: px(120);
+}
+
+.small {
+  --tint: oklch(0.58 0.12 235);
+  --delay: 3.1s;
+  right: -4%;
+  width: px(108);
+  height: px(92);
+  transform-origin: bottom;
+}

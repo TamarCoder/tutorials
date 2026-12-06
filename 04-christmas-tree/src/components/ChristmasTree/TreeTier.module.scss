@@ -1,0 +1,27 @@
+@use '../../styles/abstracts' as *;
+
+.tier {
+  transform: translateY(px(-560));
+  transition: transform 0.8s $ease-spring;
+  transition-delay: calc(var(--order) * 0.3s);
+}
+
+[data-built='true'] .tier {
+  transform: none;
+}
+
+.trunk, .bottom, .low, .mid, .high, .upper, .top {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  overflow: visible;
+  filter: drop-shadow(0 px(12) px(16) oklch(0 0 0 / 0.45));
+}
+
+.trunk { top: 86%; width: 11%; height: 14%; }
+.bottom { top: 68%; width: 100%; height: 26%; }
+.low { top: 55.5%; width: 86%; height: 24%; }
+.mid { top: 43%; width: 72%; height: 23%; }
+.high { top: 31%; width: 58%; height: 21.5%; }
+.upper { top: 19%; width: 44%; height: 20.5%; }
+.top { top: 7%; width: 30%; height: 19.5%; }
